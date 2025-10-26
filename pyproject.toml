@@ -1,0 +1,175 @@
+[project]
+name        = "pact-python"
+description = "Tool for creating and verifying consumer-driven contracts using the Pact framework."
+dynamic     = ["version"]
+
+authors     = [{ name = "Matthew Balvanz", email = "matthew.balvanz@workiva.com" }]
+maintainers = [{ name = "Joshua Ellis", email = "josh@jpellis.me" }]
+
+readme = "README.md"
+license = { file = "LICENSE" }
+keywords = ["pact", "contract-testing", "testing"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Testing",
+]
+
+requires-python = ">=3.8,<4.0"
+dependencies = [
+  "click      ~= 8.1",
+  "fastapi    ~= 0.103",
+  "psutil     ~= 5.9",
+  "requests   ~= 2.31",
+  "six        ~= 1.16",
+  "typing-extensions ~= 4.8 ; python_version < '3.10'",
+  "uvicorn    ~= 0.13",
+]
+
+[project.urls]
+"Homepage"      = "https://pact.io"
+"Repository"    = "https://github.com/pact-foundation-pact-python"
+"Documentation" = "https://docs.pact.io"
+"Bug Tracker"   = "https://github.com/pact-foundation/pact-python/issues"
+"Changelog"     = "https://github.com/pact-foundation/pact-python/blob/master/CHANGELOG.md"
+
+[project.scripts]
+pact-verifier = "pact.cli.verify:main"
+
+[project.optional-dependencies]
+types = [
+  "mypy ~= 1.1",
+  "types-cffi     ~= 1.15",
+  "types-requests ~= 2.31",
+]
+test = [
+  "aiohttp[speedups] ~= 3.8",
+  "coverage[toml]    ~= 7.3",
+  "flask[async]      ~= 2.3",
+  "httpx             ~= 0.24",
+  "mock              ~= 5.1",
+  "pytest            ~= 7.4",
+  "pytest-asyncio    ~= 0.21",
+  "pytest-cov        ~= 4.1",
+  "testcontainers    ~= 3.7",
+  "yarl              ~= 1.9",
+]
+dev = [
+  "pact-python[types]",
+  "pact-python[test]",
+  "black          ~= 23.7",
+  "ruff           ~= 0.0",
+]
+
+################################################################################
+## Hatch Build Configuration
+################################################################################
+
+[build-system]
+requires      = ["hatchling", "packaging", "requests", "cffi"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "pact/__version__.py"
+
+[tool.hatch.build]
+include   = ["pact/**/*.py", "*.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+# Ignore the data files in the wheel as their contents are already included
+# in the package.
+artifacts = ["pact/bin/*", "pact/lib/*"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+
+################################################################################
+## Hatch Environment Configuration
+################################################################################
+
+# Install dev dependencies in the default environment to simplify the developer
+# workflow.
+[tool.hatch.envs.default]
+features           = ["dev"]
+extra-dependencies = ["hatchling", "packaging", "requests", "cffi"]
+
+[tool.hatch.envs.default.scripts]
+lint    = ["black --check --diff {args:.}", "ruff {args:.}", "mypy {args:.}"]
+test    = "pytest {args:tests/}"
+example = "pytest {args:examples/}"
+all     = ["lint", "test", "example"]
+
+# Test environment for running unit tests. This automatically tests against all
+# supported Python versions.
+[tool.hatch.envs.test]
+features = ["test"]
+
+[[tool.hatch.envs.test.matrix]]
+python = ["3.8", "3.9", "3.10", "3.11"]
+
+[tool.hatch.envs.test.scripts]
+test    = "pytest {args:tests/}"
+example = "pytest {args:examples/}"
+all     = ["test", "example"]
+
+################################################################################
+## PyTest Configuration
+################################################################################
+
+[tool.pytest.ini_options]
+addopts = [
+  "--import-mode=importlib",
+  "--cov-config=pyproject.toml",
+  "--cov=pact",
+  "--cov-report=xml",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning:pact",
+  "ignore::DeprecationWarning:tests",
+  "ignore::PendingDeprecationWarning:pact",
+  "ignore::PendingDeprecationWarning:tests",
+]
+
+################################################################################
+## Coverage
+################################################################################
+
+[tool.coverage.report]
+exclude_lines = [
+  "if __name__ == .__main__.:", # Ignore non-runnable code
+  "if TYPE_CHECKING:", # Ignore typing
+  "raise NotImplementedError", # Ignore defensive assertions
+  "@(abc\\.)?abstractmethod", # Ignore abstract methods
+]
+
+################################################################################
+## Ruff Configuration
+################################################################################
+
+[tool.ruff]
+target-version = "py38"
+select         = ["ALL"]
+
+ignore = [
+  "D200",   # Require single line docstrings to be on one line.
+  "D203",   # Require blank line before class docstring
+  "D212",   # Multi-line docstring summary must start at the first line
+  "ANN101", # `self` must be typed
+  "ANN102", # `cls` must be typed
+]
+
+[tool.ruff.pyupgrade]
+keep-runtime-typing = true
+
+[tool.ruff.pydocstyle]
+convention = "google"
