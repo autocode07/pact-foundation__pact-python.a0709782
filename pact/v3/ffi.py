@@ -5225,12 +5225,8 @@ def response_status(interaction: InteractionHandle, status: int) -> None:
         raise RuntimeError(msg)
 
 
-def with_body(
-    interaction: InteractionHandle,
-    part: InteractionPart,
-    content_type: str,
-    body: str | None,
-) -> None:
+def with_body(interaction: InteractionHandle, part: InteractionPart,
+    content_type: str, body: (str | None)) ->None:
     """
     Adds the body for the interaction.
 
@@ -5265,10 +5261,10 @@ def with_body(
         interaction._ref,
         part.value,
         content_type.encode("utf-8"),
-        body.encode("utf-8") if body is not None else None,
+        body.encode("utf-8") if body is not None else ffi.NULL,
     )
     if not success:
-        msg = f"Unable to set body for {interaction}."
+        msg = f"The body could not be specified for {interaction}."
         raise RuntimeError(msg)
 
 
