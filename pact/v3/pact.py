@@ -670,8 +670,6 @@ class HttpInteraction(Interaction):
         """
         if isinstance(headers, dict):
             headers = headers.items()
-        for name, value in headers:
-            self.set_header(name, value, part)
         return self
 
     def with_query_parameter(self, name: str, value: str) -> Self:
