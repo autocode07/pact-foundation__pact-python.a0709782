@@ -5830,12 +5830,10 @@ def verifier_new() -> VerifierHandle:
 
     Returns NULL on error.
     """
-    warnings.warn(
-        "This function is deprecated, use verifier_new_for_application instead",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    raise NotImplementedError
+    handle = lib.pactffi_verifier_new()
+    if handle == ffi.NULL:
+        raise RuntimeError("Failed to create verifier handle")
+    return VerifierHandle(handle)
 
 
 def verifier_new_for_application(name: str, version: str) -> VerifierHandle:
