@@ -3360,14 +3360,14 @@ def message_pact_new_from_json(file_name: str, json_str: str) -> MessagePact:
     raise NotImplementedError
 
 
-def message_pact_delete(message_pact: MessagePact) -> None:
+def message_pact_delete(message_pact: MessagePact) ->None:
     """
     Delete the `MessagePact` being pointed to.
 
     [Rust
     `pactffi_message_pact_delete`](https://docs.rs/pact_ffi/0.4.9/pact_ffi/?search=pactffi_message_pact_delete)
     """
-    raise NotImplementedError
+    lib.pactffi_message_pact_delete(message_pact)
 
 
 def message_pact_get_consumer(message_pact: MessagePact) -> Consumer:
