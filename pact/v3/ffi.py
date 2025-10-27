@@ -342,7 +342,33 @@ class PactSyncMessageIterator:
 
 
 class Provider:
-    ...
+    def __init__(self, ref):
+        """
+        Initialise a new Provider.
+
+        Args:
+            ref:
+                Reference to the Provider.
+        """
+        self._ref = ref
+
+    def __del__(self) -> None:
+        """
+        Destructor for the Provider.
+        """
+        pact_provider_delete(self)
+
+    def __str__(self) -> str:
+        """
+        String representation of the Provider.
+        """
+        return f"Provider({self._ref})"
+
+    def __repr__(self) -> str:
+        """
+        String representation of the Provider.
+        """
+        return f"Provider({self._ref!r})"
 
 
 class ProviderState:
