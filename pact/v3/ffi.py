@@ -346,7 +346,40 @@ class Provider:
 
 
 class ProviderState:
-    ...
+    """
+    Handle to a Provider State.
+
+    This represents a provider state that can be associated with interactions
+    in a Pact.
+    """
+
+    def __init__(self, ref: int) -> None:
+        """
+        Initialise a new Provider State.
+
+        Args:
+            ref:
+                Reference to the Provider State.
+        """
+        self._ref: int = ref
+
+    def __del__(self) -> None:
+        """
+        Destructor for the Provider State.
+        """
+        provider_state_delete(self)
+
+    def __str__(self) -> str:
+        """
+        String representation of the Provider State.
+        """
+        return f"ProviderState({self._ref})"
+
+    def __repr__(self) -> str:
+        """
+        String representation of the Provider State.
+        """
+        return f"ProviderState({self._ref!r})"
 
 
 class ProviderStateIterator:
