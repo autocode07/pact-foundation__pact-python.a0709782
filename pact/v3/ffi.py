@@ -3929,10 +3929,7 @@ def sync_message_get_number_responses(message: SynchronousMessage) -> int:
     raise NotImplementedError
 
 
-def sync_message_get_response_contents_str(
-    message: SynchronousMessage,
-    index: int,
-) -> str:
+def sync_message_get_response_contents_str(message: SynchronousMessage, index: int) -> str:
     """
     Get the response contents of a `SynchronousMessage` in string form.
 
@@ -3953,7 +3950,10 @@ def sync_message_get_response_contents_str(
     returns NULL. This means there's no mechanism to differentiate with this
     function call alone between a NULL message and a missing message body.
     """
-    raise NotImplementedError
+    ptr = lib.pactffi_sync_message_get_response_contents_str(message._ref, index)
+    if ptr == ffi.NULL:
+        return None
+    return ffi.string(ptr).decode("utf-8")
 
 
 def sync_message_set_response_contents_str(
