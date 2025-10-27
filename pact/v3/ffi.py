@@ -5267,9 +5267,6 @@ def with_body(
         content_type.encode("utf-8"),
         body.encode("utf-8") if body is not None else None,
     )
-    if not success:
-        msg = f"Unable to set body for {interaction}."
-        raise RuntimeError(msg)
 
 
 def with_binary_file(
