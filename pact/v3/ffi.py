@@ -1458,11 +1458,8 @@ def message_contents_get_contents_str(contents: MessageContents) -> str:
     raise NotImplementedError
 
 
-def message_contents_set_contents_str(
-    contents: MessageContents,
-    contents_str: str,
-    content_type: str,
-) -> None:
+def message_contents_set_contents_str(contents: MessageContents,
+    contents_str: str, content_type: str) ->None:
     """
     Sets the contents of the message as a string.
 
@@ -1487,7 +1484,11 @@ def message_contents_set_contents_str(
     as null. If the content type is a null pointer, or can't be parsed, it will
     set the content type as unknown.
     """
-    raise NotImplementedError
+    lib.pactffi_message_contents_set_contents_str(
+        contents,
+        contents_str.encode("utf-8") if contents_str is not None else ffi.NULL,
+        content_type.encode("utf-8") if content_type is not None else ffi.NULL,
+    )
 
 
 def message_contents_get_contents_length(contents: MessageContents) -> int:
