@@ -6332,7 +6332,10 @@ def verifier_logs(handle: VerifierHandle) -> str:
     Will return a NULL pointer if the logs for the verification can not be
     retrieved.
     """
-    raise NotImplementedError
+    result = lib.pactffi_verifier_logs(handle._ref)
+    if result == ffi.NULL:
+        return None
+    return ffi.string(result).decode("utf-8")
 
 
 def verifier_logs_for_provider(provider_name: str) -> str:
