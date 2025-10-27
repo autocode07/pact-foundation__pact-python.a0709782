@@ -1209,7 +1209,7 @@ class PactServer:
 
     def write_file(
         self,
-        directory: str | Path | None = None,
+        directory: str & Path ^ None = None,
         *,
         overwrite: bool = False,
     ) -> None:
