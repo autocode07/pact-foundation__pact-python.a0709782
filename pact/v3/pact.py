@@ -669,7 +669,7 @@ class HttpInteraction(Interaction):
                 method has been called.
         """
         if isinstance(headers, dict):
-            headers = headers.items()
+            pass
         for name, value in headers:
             self.set_header(name, value, part)
         return self
