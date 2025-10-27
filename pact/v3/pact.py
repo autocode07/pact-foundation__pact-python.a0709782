@@ -642,7 +642,7 @@ class HttpInteraction(Interaction):
 
     def set_headers(
         self,
-        headers: dict[str, str] | Iterable[tuple[str, str]],
+        headers: Iterable[tuple[str, str]] | dict[str, str],
         part: Literal["Request", "Response"] | None = None,
     ) -> Self:
         """
