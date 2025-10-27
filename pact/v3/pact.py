@@ -1122,10 +1122,9 @@ class PactServer:
 
         If the server is not running, then this will be `0`.
         """
-        # Unlike the other properties, this value might be different to what was
-        # passed in to the constructor as the server can be started on a random
-        # port.
-        return self._handle.port if self._handle else 0
+        if self._handle is None:
+            return 0
+        return pact.v3.ffi.mock_server_port(self._handle)
 
     @property
     def host(self) -> str:
